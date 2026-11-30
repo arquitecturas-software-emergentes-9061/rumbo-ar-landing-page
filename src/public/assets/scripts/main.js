@@ -123,6 +123,12 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ── 7. FORMULARIO DE SOLICITUD (PR-4) ───────────── */
   // Envía la solicitud a rumbo-api (POST /api/v1/onboarding-requests). La URL está en config.js
   const config = window.RUMBO_CONFIG || {};
+
+  // Enlaces a las aplicaciones (web de administración y app Android): las URLs están en config.js
+  document.querySelectorAll('[data-app-link]').forEach((link) => {
+    const url = config[link.dataset.appLink];
+    if (url) link.href = url;
+  });
   const t = (key) => (window.rumboI18n ? window.rumboI18n.t(key) : key);
   const contactForm = document.querySelector('.contact-form');
 
