@@ -81,7 +81,7 @@ Como cliente, quiero entrar al panel desde «Login», para gestionar mi clínica
 
 Como visitante, quiero ver los videos del producto y del equipo, para entender mejor la solución.
 
-- **Estado actual:** la sección del producto dice que el video está en preparación y ofrece pedir una demo en vivo. Cuando `productVideoUrl` de `config.js` tenga la URL, aparece el botón de reproducir (PR-14). El video del equipo sigue comentado con `TU_VIDEO_EQUIPO`.
+- **Estado actual:** la sección del producto muestra el video About the Product (YouTube), configurado en `productVideoUrl` de `config.js` (PR-14). El video del equipo sigue comentado con `TU_VIDEO_EQUIPO`.
 - **Falta:** los videos reales y sus enlaces.
 
 ## Contenido sin validar

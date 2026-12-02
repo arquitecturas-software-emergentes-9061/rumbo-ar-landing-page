@@ -9,7 +9,7 @@
   const local = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   window.RUMBO_CONFIG = Object.freeze({
     apiBaseUrl: local ? 'http://localhost:8080' : 'https://rumbo-api-demo.onrender.com',
-    productVideoUrl: '',
+    productVideoUrl: 'https://www.youtube-nocookie.com/embed/NCcmgcXqM78?autoplay=1&rel=0',
     webAppUrl: 'https://rumbo-web-rho.vercel.app/login',
     androidAppUrl: 'https://github.com/arquitecturas-software-emergentes-9061/rumbo-mobile-application/releases/latest/download/rumbo-ar.apk',
     requestTimeoutMs: 70000

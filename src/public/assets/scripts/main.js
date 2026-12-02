@@ -241,7 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const frame = document.createElement('iframe');
       frame.src = config.productVideoUrl;
       frame.title = t('prod_video_badge');
-      frame.allow = 'fullscreen; picture-in-picture';
+      frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
       frame.allowFullscreen = true;
       slot.replaceChildren(frame);
       slot.style.display = 'block';
