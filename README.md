@@ -96,7 +96,7 @@ Publica el contenido de `src/public/`. Publicada, la página envía las solicitu
 
 - La casilla de privacidad remite a una política que todavía no existe.
 - «Login» lleva a la sección de contacto, porque falta la URL real del panel.
-- El video del producto (About the Product) se reproduce desde YouTube con la URL de `productVideoUrl`. El del equipo sigue comentado en el HTML.
+- El video del producto (About the Product) se reproduce desde YouTube con la URL de `productVideoUrl`. El video del equipo (About the Team) se configura en `teamVideoUrl` y también tiene un enlace directo a YouTube.
 - Los precios y las afirmaciones comerciales necesitan confirmación o evidencia del equipo.
 
 El detalle está en [docs/user-stories.md](docs/user-stories.md).
