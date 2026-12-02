@@ -387,8 +387,8 @@
       <!-- PR-14: mientras no exista el video (config.js → productVideoUrl), la sección lo dice y ofrece una demo en vivo -->
       <div class="video-showcase-box" id="productVideo" data-state="pending" data-animate>
         <div class="video-placeholder-wrapper">
-          <div class="video-overlay-preview">
-            <button type="button" class="video-play-btn" title="Reproducir demostración" aria-label="Reproducir demostración" data-i18n-title="prod_video_play" data-i18n-aria-label="prod_video_play" hidden>
+          <div class="video-overlay-preview" data-video-overlay>
+            <button type="button" class="video-play-btn" data-video-play title="Reproducir demostración" aria-label="Reproducir demostración" data-i18n-title="prod_video_play" data-i18n-aria-label="prod_video_play" hidden>
               <svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
             </button>
             <div class="video-info-badge">
@@ -399,7 +399,7 @@
               <a href="#contacto" class="video-pending-cta" data-i18n="prod_video_cta">Pedir una demo en vivo</a>
             </div>
           </div>
-          <div class="video-embed-slot" style="display: none;">
+          <div class="video-embed-slot" data-video-slot style="display: none;">
             <!-- <iframe src="https://www.youtube.com/embed/TU_VIDEO_ID" title="Rumbo-AR Demo Video" frameborder="0" allowfullscreen></iframe> -->
           </div>
         </div>
@@ -770,21 +770,18 @@
       </div>
 
       <!-- VIDEO DE PRESENTACIÓN DEL EQUIPO -->
-      <div class="team-video-box" data-animate>
+      <div class="team-video-box" id="teamVideo" data-animate>
         <div class="team-video-inner">
-          <div class="team-video-placeholder">
-            <div class="team-video-play-btn" title="Ver video del equipo" data-i18n-title="team_video_play">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-            </div>
-            <div class="team-video-label">
-              <span class="pulse-dot"></span> <span data-i18n="team_video_title">Video de Presentación del Equipo Rumbo-AR</span>
-            </div>
-            <p class="team-video-desc" data-i18n="team_video_desc">Espacio reservado para video introductorio de los fundadores e ingenieros del proyecto.</p>
+          <div class="team-video-placeholder" data-video-overlay>
+            <button type="button" class="team-video-play-btn" data-video-play aria-label="Reproducir video del equipo"
+              data-i18n-aria-label="team_video_play" hidden>
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            </button>
+            <div class="team-video-label" data-i18n="team_video_title">Video de presentación del equipo Rumbo-AR</div>
           </div>
-          <div class="team-video-embed" style="display: none;">
-            <!-- <iframe src="https://www.youtube.com/embed/TU_VIDEO_EQUIPO" frameborder="0" allowfullscreen></iframe> -->
-          </div>
+          <div class="team-video-embed" data-video-slot style="display: none;"></div>
         </div>
+        <a class="team-video-link" href="https://youtu.be/UTTKaJd_w30" data-i18n="team_video_link">Ver en YouTube</a>
       </div>
     </div>
   </section>

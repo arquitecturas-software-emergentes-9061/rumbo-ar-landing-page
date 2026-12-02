@@ -228,27 +228,32 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ── 7b. VIDEO DEL PRODUCTO (PR-14) ──────────────── */
-  // Sin productVideoUrl en config.js la sección queda "en preparación" (así viene en el HTML)
-  const productVideo = document.getElementById('productVideo');
-  if (productVideo && config.productVideoUrl) {
-    const playButton = productVideo.querySelector('.video-play-btn');
-    const overlay = productVideo.querySelector('.video-overlay-preview');
-    const slot = productVideo.querySelector('.video-embed-slot');
-    productVideo.dataset.state = 'available';
-    productVideo.querySelector('[data-video-pending]').hidden = true;
+  function enableVideo(id, url, titleKey) {
+    const video = document.getElementById(id);
+    if (!video || !url) return;
+    const playButton = video.querySelector('[data-video-play]');
+    const overlay = video.querySelector('[data-video-overlay]');
+    const slot = video.querySelector('[data-video-slot]');
+    const pending = video.querySelector('[data-video-pending]');
+    video.dataset.state = 'available';
+    if (pending) pending.hidden = true;
     playButton.hidden = false;
     playButton.addEventListener('click', () => {
       const frame = document.createElement('iframe');
-      frame.src = config.productVideoUrl;
-      frame.title = t('prod_video_badge');
+      frame.src = url;
+      frame.title = t(titleKey);
       frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
       frame.allowFullscreen = true;
       slot.replaceChildren(frame);
       slot.style.display = 'block';
       overlay.style.display = 'none';
-      productVideo.dataset.state = 'playing';
+      video.dataset.state = 'playing';
+      frame.focus();
     });
   }
+
+  enableVideo('productVideo', config.productVideoUrl, 'prod_video_badge');
+  enableVideo('teamVideo', config.teamVideoUrl, 'team_video_title');
 
   /* ── 8. IMÁGENES NO DISPONIBLES ──────────────────── */
   document.querySelectorAll('.phone-mockup-img, .team-photo').forEach(img => {

@@ -108,6 +108,12 @@ async function checkForm() {
     const frame = video.querySelector('.video-embed-slot iframe');
     requireCondition(frame && frame.src === window.RUMBO_CONFIG.productVideoUrl, 'video is embedded');
     requireCondition(video.dataset.state === 'playing', 'video is playing');
+    const team = document.getElementById('teamVideo');
+    requireCondition(team.dataset.state === 'available' && !team.querySelector('iframe'), 'team video waits for play');
+    requireCondition(team.querySelector('a').href === 'https://youtu.be/UTTKaJd_w30', 'team video has a direct link');
+    team.querySelector('button').click();
+    const teamFrame = team.querySelector('iframe');
+    requireCondition(teamFrame?.src === window.RUMBO_CONFIG.teamVideoUrl && team.dataset.state === 'playing', 'team video is embedded');
     document.body.dataset.qaResult = 'PASS';
   } catch (error) {
     document.body.dataset.qaResult = error.message;
@@ -133,7 +139,7 @@ try {
     '--user-data-dir=' + path.join(testDir, 'profile'), '--dump-dom', pathToFileURL(file).href
   ], { encoding: 'utf8', timeout: 25000, stdio: ['ignore', 'pipe', 'ignore'] });
   assert.equal(result.match(/data-qa-result="([^"]+)"/)?.[1], 'PASS', 'Demo form validation');
-  console.log('PASS: validation, API request, failure and success notices, broken photo and product video.');
+  console.log('PASS: validation, API request, failure and success notices, broken photo, product video and team video.');
 } finally {
   fs.rmSync(testDir, { recursive: true, force: true, maxRetries: 4, retryDelay: 150 });
 }
