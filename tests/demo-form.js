@@ -1,6 +1,6 @@
 // Run with Node.js and set CHROMIUM_PATH to the Chrome or Edge executable.
 // Checks browser validation, the request sent to rumbo-api (fetch is stubbed, no API is called),
-// the failure and success notices, broken images (PR-10) and the video in preparation (PR-14).
+// the failure and success notices, broken images (PR-10) and the embedded product video (PR-14).
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
@@ -99,12 +99,15 @@ async function checkForm() {
     requireCondition(teamPhoto.parentElement.classList.contains('image-unavailable'), 'broken photo is marked');
     requireCondition(getComputedStyle(teamPhoto).display === 'none', 'broken photo is really hidden');
 
-    // PR-14: no video yet, so the section says it is in preparation instead of a play button that does nothing.
+    // PR-14: the product video is published, so the play button replaces the preparation notice
+    // and clicking it embeds the configured video.
     const video = document.getElementById('productVideo');
-    requireCondition(video.dataset.state === 'pending', 'video is in preparation');
-    requireCondition(getComputedStyle(video.querySelector('.video-play-btn')).display === 'none', 'no play button');
-    requireCondition(video.querySelector('[data-video-pending]').getBoundingClientRect().height > 0,
-      'preparation message is visible');
+    requireCondition(video.dataset.state === 'available', 'video is available');
+    requireCondition(video.querySelector('[data-video-pending]').hidden, 'preparation message is hidden');
+    video.querySelector('.video-play-btn').click();
+    const frame = video.querySelector('.video-embed-slot iframe');
+    requireCondition(frame && frame.src === window.RUMBO_CONFIG.productVideoUrl, 'video is embedded');
+    requireCondition(video.dataset.state === 'playing', 'video is playing');
     document.body.dataset.qaResult = 'PASS';
   } catch (error) {
     document.body.dataset.qaResult = error.message;
@@ -130,7 +133,7 @@ try {
     '--user-data-dir=' + path.join(testDir, 'profile'), '--dump-dom', pathToFileURL(file).href
   ], { encoding: 'utf8', timeout: 25000, stdio: ['ignore', 'pipe', 'ignore'] });
   assert.equal(result.match(/data-qa-result="([^"]+)"/)?.[1], 'PASS', 'Demo form validation');
-  console.log('PASS: validation, API request, failure and success notices, broken photo and video state.');
+  console.log('PASS: validation, API request, failure and success notices, broken photo and product video.');
 } finally {
   fs.rmSync(testDir, { recursive: true, force: true, maxRetries: 4, retryDelay: 150 });
 }
