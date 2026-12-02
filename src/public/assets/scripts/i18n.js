@@ -214,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
       team_photo_antonio: "Retrato de Antonio Navarro Chinga",
       team_photo_gabriela: "Retrato de Gabriela Nicole Shapiama Rivera",
       team_video_title: "Video de Presentación del Equipo Rumbo-AR",
-      team_video_desc: "Espacio reservado para video introductorio de los fundadores e ingenieros del proyecto.",
+      team_video_link: "Ver en YouTube",
       team_video_play: "Ver video del equipo",
 
       // FAQ
@@ -506,7 +506,7 @@ document.addEventListener('DOMContentLoaded', () => {
       team_photo_antonio: "Portrait of Antonio Navarro Chinga",
       team_photo_gabriela: "Portrait of Gabriela Nicole Shapiama Rivera",
       team_video_title: "Rumbo-AR Team Presentation Video",
-      team_video_desc: "Reserved space for founders and engineering team video introduction.",
+      team_video_link: "Watch on YouTube",
       team_video_play: "Watch team video",
 
       // FAQ
